@@ -43,6 +43,86 @@ const TOPICS = [
       { type: "mc", text: "¿Cómo se llama el archivo para ignorar carpetas?", options: [".gitconfig", ".gitignore", ".gitinfo", ".gitexclude"], answer: ".gitignore", explanation: "Es fundamental para no subir archivos basura o carpetas pesadas al servidor." },
       { type: "fill", text: "Para ignorar todos los archivos .txt escribís:", code: "___", answer: "*.txt", explanation: "El asterisco funciona como comodín para cualquier nombre de archivo." }
     ]
+  },
+    {
+  id: "avanzado", label: "Avanzado",
+  questions: [
+    {
+      type: "mc",
+      text: "¿Qué diferencia hay entre git fetch y git pull?",
+      options: ["Son exactamente iguales", "fetch solo descarga, pull descarga y fusiona", "pull solo descarga, fetch descarga y fusiona", "fetch elimina ramas remotas"],
+      answer: "fetch solo descarga, pull descarga y fusiona",
+      explanation: "git pull es un atajo que hace git fetch + git merge en un solo paso."
+    },
+    {
+      type: "fill",
+      text: "Completá para ver todas las ramas remotas:",
+      code: "git branch ___",
+      answer: "-r",
+      explanation: "El flag -r lista todas las ramas que existen en el repositorio remoto."
+    },
+    {
+      type: "mc",
+      text: "¿Qué hace git stash?",
+      options: ["Elimina todos los commits", "Guarda cambios temporalmente sin hacer commit", "Crea una rama nueva", "Fusiona dos ramas"],
+      answer: "Guarda cambios temporalmente sin hacer commit",
+      explanation: "stash es útil cuando necesitás cambiar de rama pero no querés perder los cambios actuales."
+    },
+    {
+      type: "fill",
+      text: "Recuperá los cambios guardados con stash:",
+      code: "git stash ___",
+      answer: "pop",
+      explanation: "stash pop recupera el último stash guardado y lo elimina de la pila."
+    },
+    {
+      type: "mc",
+      text: "¿Qué comando muestra quién modificó cada línea de un archivo?",
+      options: ["git log", "git show", "git blame", "git diff"],
+      answer: "git blame",
+      explanation: "git blame muestra el autor y el commit de cada línea de un archivo. Útil para rastrear cambios."
+    }
+   ]
+  },
+  {
+  id: "tags", label: "Tags y Más",
+  questions: [
+    {
+      type: "fill",
+      text: "Completá para crear un tag en el commit actual:",
+      code: "git ___ v1.0",
+      answer: "tag",
+      explanation: "Los tags marcan puntos importantes del historial, como versiones de lanzamiento."
+    },
+    {
+      type: "mc",
+      text: "¿Qué hace git rebase?",
+      options: ["Elimina el historial", "Mueve o reaplica commits sobre otra base", "Crea un repositorio nuevo", "Descarga cambios remotos"],
+      answer: "Mueve o reaplica commits sobre otra base",
+      explanation: "rebase reescribe el historial moviendo commits. Genera un historial más limpio que merge."
+    },
+    {
+      type: "fill",
+      text: "Completá para ver las diferencias entre staging y el último commit:",
+      code: "git ___ --staged",
+      answer: "diff",
+      explanation: "git diff --staged muestra exactamente qué líneas van a entrar en el próximo commit."
+    },
+    {
+      type: "mc",
+      text: "¿Cómo eliminás una rama local que ya no necesitás?",
+      options: ["git branch --remove rama", "git delete rama", "git branch -d rama", "git remove branch rama"],
+      answer: "git branch -d rama",
+      explanation: "El flag -d elimina la rama solo si ya fue fusionada. Usá -D para forzar el borrado."
+    },
+    {
+      type: "fill",
+      text: "Completá para subir un tag al repositorio remoto:",
+      code: "git push origin ___",
+      answer: "v1.0",
+      explanation: "Los tags no se suben automáticamente con git push, hay que especificarlos o usar --tags para subirlos todos."
+    }
+    ]
   }
 ];
 
